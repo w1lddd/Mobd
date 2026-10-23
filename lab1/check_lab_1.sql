@@ -1,5 +1,3 @@
--- Проверка лабораторной работы 1. Сначала выполнить lab_1.sql.
--- Тестовые строки откатываются; значения последовательностей не откатываются.
 BEGIN;
 SET LOCAL search_path TO marketplace, public;
 
@@ -107,7 +105,6 @@ BEGIN
     IF EXISTS(SELECT 1 FROM order_items WHERE order_id=empty_order) THEN RAISE EXCEPTION 'Нет CASCADE для заказа'; END IF;
     INSERT INTO lab_test_results(test_name,result) VALUES ('Удаление заказа без платежей и доставки удаляет позиции','OK');
 
-    -- Переходы состояния здесь демонстрационные; автоматической синхронизации нет.
     UPDATE payments SET status='succeeded',paid_at=now() WHERE order_id=purchase;
     UPDATE orders SET status='paid' WHERE id=purchase;
     UPDATE deliveries SET status='delivered',delivery_date=now() WHERE order_id=purchase;
@@ -115,7 +112,6 @@ BEGIN
 END;
 $$;
 
--- Пример результата многотабличного запроса: сумма заказа равна 2500.00.
 SELECT u.full_name, o.status,
        sum(oi.quantity * oi.unit_price) AS order_total
 FROM orders o

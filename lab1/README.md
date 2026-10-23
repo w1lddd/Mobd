@@ -28,11 +28,11 @@
 
 ## Задание 2 ER-диаграмма
 
-![ER-модель маркетплейса](er_diagram.png)
+![ER-диаграмма из pgAdmin](pgadmin_diagram.png)
 
 **Связи:** продавец и товары — 1:N; заказы и товары — M:N через `order_items`; корзины и товары — M:N через `cart_items`. Иерархия категорий реализована ссылкой `categories.parent_id → categories.id`.
 
-Эта логическая модель соответствует созданной структуре. Дополнительно в pgAdmin по реальной базе сформирована диаграмма и сохранён [ER-проект](lab_1_pgadmin.pgerd).
+Диаграмма получена в pgAdmin 4 из созданной базы `marketplace_lab`. Сохранён [ER-проект](lab_1_pgadmin.pgerd).
 
 ## Задание 3 Нормализация до 3НФ
 
@@ -80,7 +80,7 @@ products(id, seller_id, category_id, title, description, price, ...)
 
 ## Задание 5 Создание таблиц средствами SQL
 
-**Текст SQL:** ниже приведены все команды создания структуры. Полный исполняемый файл с комментариями к объектам — [lab_1.sql](lab_1.sql).
+**Текст SQL:** ниже приведены все команды создания структуры. Полный исполняемый файл — [lab_1.sql](lab_1.sql).
 
 ```sql
 BEGIN;
@@ -233,12 +233,16 @@ COMMIT;
 
 **Результат выполнения в pgAdmin:**
 
+![Успешное выполнение SQL в pgAdmin](pgadmin_execution.png)
+
 ```text
 NOTICE:  schema "marketplace" does not exist, skipping
 COMMIT
 
 Query returned successfully in 1 secs 355 msec.
 ```
+
+![Список 13 созданных таблиц](pgadmin_tables.png)
 
 Создана схема `marketplace` в базе `marketplace_lab`: 13 таблиц, 63 столбца, 13 первичных и 17 внешних ключей. Уведомление `NOTICE` при первом запуске означает, что удаляемой схемы ещё не было. `COMMIT` подтверждает успешное завершение транзакции.
 
