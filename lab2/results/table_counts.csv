@@ -1,0 +1,14 @@
+table_name,row_count
+addresses,1200
+cart_items,1800
+carts,600
+categories,12
+deliveries,1200
+order_items,3600
+orders,1200
+payments,1200
+products,1600
+reviews,720
+sellers,30
+stock,1600
+users,1200
