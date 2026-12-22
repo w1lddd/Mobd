@@ -1,0 +1,404 @@
+Прогон 1
+Limit  (cost=114.58..114.60 rows=10 width=44) (actual time=0.228..0.228 rows=10.00 loops=1)
+  Buffers: local hit=64
+  ->  Sort  (cost=114.58..118.58 rows=1600 width=44) (actual time=0.227..0.227 rows=10.00 loops=1)
+        Sort Key: price, id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: local hit=64
+        ->  Seq Scan on bench_products  (cost=0.00..80.00 rows=1600 width=44) (actual time=0.003..0.088 rows=1600.00 loops=1)
+              Buffers: local hit=64
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.048 ms
+Execution Time: 0.233 ms
+Limit  (cost=0.28..2.14 rows=10 width=44) (actual time=0.009..0.010 rows=10.00 loops=1)
+  Buffers: local hit=6 read=2
+  ->  Index Scan using bench_prices on bench_products  (cost=0.28..297.87 rows=1600 width=44) (actual time=0.009..0.010 rows=10.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=6 read=2
+Planning:
+  Buffers: shared hit=4, local read=1
+Planning Time: 0.062 ms
+Execution Time: 0.013 ms
+Limit  (cost=43.77..43.82 rows=20 width=31) (actual time=0.105..0.106 rows=20.00 loops=1)
+  Buffers: local hit=16
+  ->  Sort  (cost=43.77..44.97 rows=480 width=31) (actual time=0.105..0.105 rows=20.00 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: local hit=16
+        ->  Seq Scan on bench_orders  (cost=0.00..31.00 rows=480 width=31) (actual time=0.004..0.080 rows=480.00 loops=1)
+              Filter: (status = ANY ('{paid,shipped}'::text[]))
+              Rows Removed by Filter: 720
+              Buffers: local hit=16
+Planning:
+  Buffers: shared hit=42
+Planning Time: 0.064 ms
+Execution Time: 0.110 ms
+Limit  (cost=0.27..3.91 rows=20 width=31) (actual time=0.007..0.009 rows=20.00 loops=1)
+  Buffers: local hit=20 read=2
+  ->  Index Scan using bench_dispatch on bench_orders  (cost=0.27..87.46 rows=480 width=31) (actual time=0.007..0.009 rows=20.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=20 read=2
+Planning:
+  Buffers: shared hit=6, local read=1
+Planning Time: 0.070 ms
+Execution Time: 0.012 ms
+Seq Scan on bench_products  (cost=0.00..84.00 rows=1 width=39) (actual time=0.078..0.149 rows=4.00 loops=1)
+  Filter: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Rows Removed by Filter: 1596
+  Buffers: local hit=64
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.022 ms
+Execution Time: 0.151 ms
+Bitmap Heap Scan on bench_products  (cost=8.55..12.56 rows=1 width=39) (actual time=0.007..0.008 rows=4.00 loops=1)
+  Recheck Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Heap Blocks: exact=4
+  Buffers: local hit=7
+  ->  Bitmap Index Scan on bench_specs  (cost=0.00..8.55 rows=1 width=0) (actual time=0.003..0.004 rows=4.00 loops=1)
+        Index Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+        Index Searches: 1
+        Buffers: local hit=3
+Planning:
+  Buffers: shared hit=10, local hit=1
+Planning Time: 0.071 ms
+Execution Time: 0.013 ms
+Insert on plain_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=10.219..10.219 rows=0.00 loops=1)
+  Buffers: local hit=51399 read=45 dirtied=469 written=516
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.002..2.026 rows=50000.00 loops=1)
+        Buffers: local hit=467 read=45 written=42
+Planning:
+  Buffers: shared hit=10
+Planning Time: 0.024 ms
+Execution Time: 10.224 ms
+Insert on indexed_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=57.137..57.137 rows=0.00 loops=1)
+  Buffers: shared hit=2, local hit=251157 read=514 dirtied=864 written=1808
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.014..3.013 rows=50000.00 loops=1)
+        Buffers: local read=512 written=460
+Planning Time: 0.011 ms
+Execution Time: 57.145 ms
+50000|50000
+
+Прогон 2
+Limit  (cost=114.58..114.60 rows=10 width=44) (actual time=0.244..0.245 rows=10.00 loops=1)
+  Buffers: local hit=64
+  ->  Sort  (cost=114.58..118.58 rows=1600 width=44) (actual time=0.243..0.243 rows=10.00 loops=1)
+        Sort Key: price, id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: local hit=64
+        ->  Seq Scan on bench_products  (cost=0.00..80.00 rows=1600 width=44) (actual time=0.003..0.097 rows=1600.00 loops=1)
+              Buffers: local hit=64
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.062 ms
+Execution Time: 0.250 ms
+Limit  (cost=0.28..2.14 rows=10 width=44) (actual time=0.009..0.010 rows=10.00 loops=1)
+  Buffers: local hit=6 read=2
+  ->  Index Scan using bench_prices on bench_products  (cost=0.28..297.87 rows=1600 width=44) (actual time=0.009..0.010 rows=10.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=6 read=2
+Planning:
+  Buffers: shared hit=4, local read=1
+Planning Time: 0.063 ms
+Execution Time: 0.014 ms
+Limit  (cost=43.77..43.82 rows=20 width=31) (actual time=0.100..0.101 rows=20.00 loops=1)
+  Buffers: local hit=16
+  ->  Sort  (cost=43.77..44.97 rows=480 width=31) (actual time=0.100..0.100 rows=20.00 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: local hit=16
+        ->  Seq Scan on bench_orders  (cost=0.00..31.00 rows=480 width=31) (actual time=0.003..0.076 rows=480.00 loops=1)
+              Filter: (status = ANY ('{paid,shipped}'::text[]))
+              Rows Removed by Filter: 720
+              Buffers: local hit=16
+Planning:
+  Buffers: shared hit=42
+Planning Time: 0.056 ms
+Execution Time: 0.105 ms
+Limit  (cost=0.27..3.91 rows=20 width=31) (actual time=0.007..0.010 rows=20.00 loops=1)
+  Buffers: local hit=20 read=2
+  ->  Index Scan using bench_dispatch on bench_orders  (cost=0.27..87.46 rows=480 width=31) (actual time=0.007..0.009 rows=20.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=20 read=2
+Planning:
+  Buffers: shared hit=6, local read=1
+Planning Time: 0.078 ms
+Execution Time: 0.013 ms
+Seq Scan on bench_products  (cost=0.00..84.00 rows=1 width=39) (actual time=0.078..0.154 rows=4.00 loops=1)
+  Filter: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Rows Removed by Filter: 1596
+  Buffers: local hit=64
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.021 ms
+Execution Time: 0.156 ms
+Bitmap Heap Scan on bench_products  (cost=8.55..12.56 rows=1 width=39) (actual time=0.006..0.007 rows=4.00 loops=1)
+  Recheck Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Heap Blocks: exact=4
+  Buffers: local hit=7
+  ->  Bitmap Index Scan on bench_specs  (cost=0.00..8.55 rows=1 width=0) (actual time=0.003..0.003 rows=4.00 loops=1)
+        Index Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+        Index Searches: 1
+        Buffers: local hit=3
+Planning:
+  Buffers: shared hit=10, local hit=1
+Planning Time: 0.068 ms
+Execution Time: 0.012 ms
+Insert on plain_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=8.575..8.576 rows=0.00 loops=1)
+  Buffers: local hit=51399 read=45 dirtied=469 written=516
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.002..1.835 rows=50000.00 loops=1)
+        Buffers: local hit=467 read=45 written=42
+Planning:
+  Buffers: shared hit=10
+Planning Time: 0.020 ms
+Execution Time: 8.582 ms
+Insert on indexed_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=57.003..57.003 rows=0.00 loops=1)
+  Buffers: shared hit=2, local hit=251157 read=514 dirtied=864 written=1808
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.014..3.036 rows=50000.00 loops=1)
+        Buffers: local read=512 written=460
+Planning Time: 0.012 ms
+Execution Time: 57.009 ms
+50000|50000
+
+Прогон 3
+Limit  (cost=114.58..114.60 rows=10 width=44) (actual time=0.225..0.226 rows=10.00 loops=1)
+  Buffers: local hit=64
+  ->  Sort  (cost=114.58..118.58 rows=1600 width=44) (actual time=0.225..0.225 rows=10.00 loops=1)
+        Sort Key: price, id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: local hit=64
+        ->  Seq Scan on bench_products  (cost=0.00..80.00 rows=1600 width=44) (actual time=0.002..0.087 rows=1600.00 loops=1)
+              Buffers: local hit=64
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.049 ms
+Execution Time: 0.231 ms
+Limit  (cost=0.28..2.14 rows=10 width=44) (actual time=0.008..0.010 rows=10.00 loops=1)
+  Buffers: local hit=6 read=2
+  ->  Index Scan using bench_prices on bench_products  (cost=0.28..297.87 rows=1600 width=44) (actual time=0.008..0.009 rows=10.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=6 read=2
+Planning:
+  Buffers: shared hit=4, local read=1
+Planning Time: 0.070 ms
+Execution Time: 0.013 ms
+Limit  (cost=43.77..43.82 rows=20 width=31) (actual time=0.111..0.113 rows=20.00 loops=1)
+  Buffers: local hit=16
+  ->  Sort  (cost=43.77..44.97 rows=480 width=31) (actual time=0.111..0.112 rows=20.00 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: local hit=16
+        ->  Seq Scan on bench_orders  (cost=0.00..31.00 rows=480 width=31) (actual time=0.003..0.088 rows=480.00 loops=1)
+              Filter: (status = ANY ('{paid,shipped}'::text[]))
+              Rows Removed by Filter: 720
+              Buffers: local hit=16
+Planning:
+  Buffers: shared hit=42
+Planning Time: 0.054 ms
+Execution Time: 0.116 ms
+Limit  (cost=0.27..3.91 rows=20 width=31) (actual time=0.008..0.010 rows=20.00 loops=1)
+  Buffers: local hit=20 read=2
+  ->  Index Scan using bench_dispatch on bench_orders  (cost=0.27..87.46 rows=480 width=31) (actual time=0.007..0.009 rows=20.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=20 read=2
+Planning:
+  Buffers: shared hit=6, local read=1
+Planning Time: 0.078 ms
+Execution Time: 0.013 ms
+Seq Scan on bench_products  (cost=0.00..84.00 rows=1 width=39) (actual time=0.075..0.146 rows=4.00 loops=1)
+  Filter: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Rows Removed by Filter: 1596
+  Buffers: local hit=64
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.022 ms
+Execution Time: 0.148 ms
+Bitmap Heap Scan on bench_products  (cost=8.55..12.56 rows=1 width=39) (actual time=0.006..0.008 rows=4.00 loops=1)
+  Recheck Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Heap Blocks: exact=4
+  Buffers: local hit=7
+  ->  Bitmap Index Scan on bench_specs  (cost=0.00..8.55 rows=1 width=0) (actual time=0.003..0.003 rows=4.00 loops=1)
+        Index Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+        Index Searches: 1
+        Buffers: local hit=3
+Planning:
+  Buffers: shared hit=10, local hit=1
+Planning Time: 0.066 ms
+Execution Time: 0.012 ms
+Insert on plain_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=8.490..8.490 rows=0.00 loops=1)
+  Buffers: local hit=51399 read=45 dirtied=469 written=516
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.003..1.800 rows=50000.00 loops=1)
+        Buffers: local hit=467 read=45 written=42
+Planning:
+  Buffers: shared hit=10
+Planning Time: 0.021 ms
+Execution Time: 8.497 ms
+Insert on indexed_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=55.222..55.222 rows=0.00 loops=1)
+  Buffers: shared hit=2, local hit=251157 read=514 dirtied=864 written=1808
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.013..2.877 rows=50000.00 loops=1)
+        Buffers: local read=512 written=460
+Planning Time: 0.013 ms
+Execution Time: 55.228 ms
+50000|50000
+
+Прогон 4
+Limit  (cost=114.58..114.60 rows=10 width=44) (actual time=0.232..0.232 rows=10.00 loops=1)
+  Buffers: local hit=64
+  ->  Sort  (cost=114.58..118.58 rows=1600 width=44) (actual time=0.231..0.231 rows=10.00 loops=1)
+        Sort Key: price, id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: local hit=64
+        ->  Seq Scan on bench_products  (cost=0.00..80.00 rows=1600 width=44) (actual time=0.002..0.088 rows=1600.00 loops=1)
+              Buffers: local hit=64
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.048 ms
+Execution Time: 0.237 ms
+Limit  (cost=0.28..2.14 rows=10 width=44) (actual time=0.009..0.010 rows=10.00 loops=1)
+  Buffers: local hit=6 read=2
+  ->  Index Scan using bench_prices on bench_products  (cost=0.28..297.87 rows=1600 width=44) (actual time=0.008..0.010 rows=10.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=6 read=2
+Planning:
+  Buffers: shared hit=4, local read=1
+Planning Time: 0.064 ms
+Execution Time: 0.013 ms
+Limit  (cost=43.77..43.82 rows=20 width=31) (actual time=0.100..0.101 rows=20.00 loops=1)
+  Buffers: local hit=16
+  ->  Sort  (cost=43.77..44.97 rows=480 width=31) (actual time=0.100..0.100 rows=20.00 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: local hit=16
+        ->  Seq Scan on bench_orders  (cost=0.00..31.00 rows=480 width=31) (actual time=0.003..0.076 rows=480.00 loops=1)
+              Filter: (status = ANY ('{paid,shipped}'::text[]))
+              Rows Removed by Filter: 720
+              Buffers: local hit=16
+Planning:
+  Buffers: shared hit=42
+Planning Time: 0.053 ms
+Execution Time: 0.104 ms
+Limit  (cost=0.27..3.91 rows=20 width=31) (actual time=0.007..0.010 rows=20.00 loops=1)
+  Buffers: local hit=20 read=2
+  ->  Index Scan using bench_dispatch on bench_orders  (cost=0.27..87.46 rows=480 width=31) (actual time=0.007..0.009 rows=20.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=20 read=2
+Planning:
+  Buffers: shared hit=6, local read=1
+Planning Time: 0.073 ms
+Execution Time: 0.012 ms
+Seq Scan on bench_products  (cost=0.00..84.00 rows=1 width=39) (actual time=0.078..0.153 rows=4.00 loops=1)
+  Filter: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Rows Removed by Filter: 1596
+  Buffers: local hit=64
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.023 ms
+Execution Time: 0.155 ms
+Bitmap Heap Scan on bench_products  (cost=8.55..12.56 rows=1 width=39) (actual time=0.007..0.008 rows=4.00 loops=1)
+  Recheck Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Heap Blocks: exact=4
+  Buffers: local hit=7
+  ->  Bitmap Index Scan on bench_specs  (cost=0.00..8.55 rows=1 width=0) (actual time=0.003..0.003 rows=4.00 loops=1)
+        Index Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+        Index Searches: 1
+        Buffers: local hit=3
+Planning:
+  Buffers: shared hit=10, local hit=1
+Planning Time: 0.069 ms
+Execution Time: 0.013 ms
+Insert on plain_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=8.443..8.443 rows=0.00 loops=1)
+  Buffers: local hit=51399 read=45 dirtied=469 written=516
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.002..1.834 rows=50000.00 loops=1)
+        Buffers: local hit=467 read=45 written=42
+Planning:
+  Buffers: shared hit=10
+Planning Time: 0.022 ms
+Execution Time: 8.449 ms
+Insert on indexed_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=61.770..61.770 rows=0.00 loops=1)
+  Buffers: shared hit=2, local hit=251157 read=514 dirtied=864 written=1808
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.012..3.640 rows=50000.00 loops=1)
+        Buffers: local read=512 written=460
+Planning Time: 0.011 ms
+Execution Time: 61.776 ms
+50000|50000
+
+Прогон 5
+Limit  (cost=114.58..114.60 rows=10 width=44) (actual time=0.236..0.236 rows=10.00 loops=1)
+  Buffers: local hit=64
+  ->  Sort  (cost=114.58..118.58 rows=1600 width=44) (actual time=0.235..0.235 rows=10.00 loops=1)
+        Sort Key: price, id
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: local hit=64
+        ->  Seq Scan on bench_products  (cost=0.00..80.00 rows=1600 width=44) (actual time=0.003..0.093 rows=1600.00 loops=1)
+              Buffers: local hit=64
+Planning:
+  Buffers: shared hit=28
+Planning Time: 0.053 ms
+Execution Time: 0.242 ms
+Limit  (cost=0.28..2.14 rows=10 width=44) (actual time=0.008..0.010 rows=10.00 loops=1)
+  Buffers: local hit=6 read=2
+  ->  Index Scan using bench_prices on bench_products  (cost=0.28..297.87 rows=1600 width=44) (actual time=0.008..0.009 rows=10.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=6 read=2
+Planning:
+  Buffers: shared hit=4, local read=1
+Planning Time: 0.066 ms
+Execution Time: 0.012 ms
+Limit  (cost=43.77..43.82 rows=20 width=31) (actual time=0.104..0.105 rows=20.00 loops=1)
+  Buffers: local hit=16
+  ->  Sort  (cost=43.77..44.97 rows=480 width=31) (actual time=0.104..0.104 rows=20.00 loops=1)
+        Sort Key: created_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: local hit=16
+        ->  Seq Scan on bench_orders  (cost=0.00..31.00 rows=480 width=31) (actual time=0.004..0.080 rows=480.00 loops=1)
+              Filter: (status = ANY ('{paid,shipped}'::text[]))
+              Rows Removed by Filter: 720
+              Buffers: local hit=16
+Planning:
+  Buffers: shared hit=42
+Planning Time: 0.066 ms
+Execution Time: 0.109 ms
+Limit  (cost=0.27..3.91 rows=20 width=31) (actual time=0.007..0.009 rows=20.00 loops=1)
+  Buffers: local hit=20 read=2
+  ->  Index Scan using bench_dispatch on bench_orders  (cost=0.27..87.46 rows=480 width=31) (actual time=0.007..0.008 rows=20.00 loops=1)
+        Index Searches: 1
+        Buffers: local hit=20 read=2
+Planning:
+  Buffers: shared hit=6, local read=1
+Planning Time: 0.075 ms
+Execution Time: 0.011 ms
+Seq Scan on bench_products  (cost=0.00..84.00 rows=1 width=39) (actual time=0.081..0.155 rows=4.00 loops=1)
+  Filter: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Rows Removed by Filter: 1596
+  Buffers: local hit=64
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.021 ms
+Execution Time: 0.157 ms
+Bitmap Heap Scan on bench_products  (cost=8.55..12.56 rows=1 width=39) (actual time=0.006..0.008 rows=4.00 loops=1)
+  Recheck Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+  Heap Blocks: exact=4
+  Buffers: local hit=7
+  ->  Bitmap Index Scan on bench_specs  (cost=0.00..8.55 rows=1 width=0) (actual time=0.003..0.004 rows=4.00 loops=1)
+        Index Cond: (specs @> '{"storage_gb": 1024}'::jsonb)
+        Index Searches: 1
+        Buffers: local hit=3
+Planning:
+  Buffers: shared hit=10, local hit=1
+Planning Time: 0.068 ms
+Execution Time: 0.013 ms
+Insert on plain_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=8.655..8.655 rows=0.00 loops=1)
+  Buffers: local hit=51399 read=45 dirtied=469 written=516
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.003..1.872 rows=50000.00 loops=1)
+        Buffers: local hit=467 read=45 written=42
+Planning:
+  Buffers: shared hit=10
+Planning Time: 0.023 ms
+Execution Time: 8.662 ms
+Insert on indexed_batch  (cost=0.00..947.20 rows=0 width=0) (actual time=56.405..56.405 rows=0.00 loops=1)
+  Buffers: shared hit=2, local hit=251157 read=514 dirtied=864 written=1808
+  ->  Seq Scan on batch_source  (cost=0.00..947.20 rows=43520 width=68) (actual time=0.012..3.036 rows=50000.00 loops=1)
+        Buffers: local read=512 written=460
+Planning Time: 0.012 ms
+Execution Time: 56.411 ms
+50000|50000
